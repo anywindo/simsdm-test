@@ -1,0 +1,213 @@
+@import 'tailwindcss';
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap');
+
+@source '../views';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+
+/* ═══════════════════════════════════════════════
+   SIMSDM Design Token System
+   Source: Figma General Color System + Text Color System
+   ═══════════════════════════════════════════════ */
+
+@theme {
+    /* ── Typography ── */
+    --font-heading: 'Montserrat', ui-sans-serif, system-ui, sans-serif;
+    --font-body: 'Roboto', ui-sans-serif, system-ui, sans-serif;
+
+    /* ── Brand Colors (General Color System) ── */
+    --color-primary: #265F9C;
+    --color-primary-foreground: #FFFFFF;
+    --color-secondary: #EDA60F;
+    --color-secondary-foreground: #1A1A1A;
+    --color-accent: #EDD15B;
+    --color-accent-foreground: #1A1A1A;
+
+    /* ── Semantic Colors ── */
+    --color-background: #F6F7F9;
+    --color-foreground: #1A1A1A;
+    --color-success: #2E7D32;
+    --color-success-foreground: #FFFFFF;
+    --color-destructive: #C62828;
+    --color-destructive-foreground: #FFFFFF;
+
+    /* ── Text Colors (Text Color System) ── */
+    --color-text-high: #1A1A1A;
+    --color-text-low: #585858;
+    --color-text-disabled: #7D7D7D;
+    --color-text-activity: #265F9C;
+    --color-text-alert: #C62828;
+    --color-text-analytic: #EDA60F;
+    --color-text-positive: #2E7D32;
+
+    /* ── Muted / Neutral ── */
+    --color-muted: #F1F5F9;
+    --color-muted-foreground: #585858;
+    --color-neutral-900: #1A1A1A;
+
+    /* ── Card / Popover / Border ── */
+    --color-card: #FFFFFF;
+    --color-card-foreground: #1A1A1A;
+    --color-popover: #FFFFFF;
+    --color-popover-foreground: #1A1A1A;
+    --color-border: #E2E8F0;
+    --color-input: #E2E8F0;
+    --color-ring: #265F9C;
+
+    /* ── Border Radius (8pt Grid) ── */
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 16px;
+
+    /* ── Shadows / Elevation ── */
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+
+    /* ── Transitions ── */
+    --transition-fast: 150ms ease-in-out;
+    --transition-normal: 250ms ease-out;
+
+    /* ── Sidebar specific ── */
+    --color-sidebar: #265F9C;
+    --color-sidebar-foreground: #FFFFFF;
+    --color-sidebar-accent: #1E4F84;
+    --color-sidebar-accent-foreground: #FFFFFF;
+    --color-sidebar-border: rgba(255, 255, 255, 0.15);
+    --color-sidebar-ring: #EDA60F;
+}
+
+/* ═══════════════════════════════════════════════
+   Global Base Styles
+   ═══════════════════════════════════════════════ */
+
+* {
+    border-color: var(--color-border);
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--color-foreground);
+    background-color: var(--color-background);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-heading);
+    color: var(--color-text-high);
+}
+
+/* ── Typography Scale (Montserrat Headings) ── */
+h1 {
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 56px;
+}
+
+h2 {
+    font-size: 36px;
+    font-weight: 600;
+    line-height: 44px;
+}
+
+h3 {
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 36px;
+}
+
+h4 {
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 32px;
+}
+
+h5 {
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 28px;
+}
+
+h6 {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 24px;
+}
+
+/* Body text defaults handled by Tailwind utility classes */
+
+/* ── Focus ring ── */
+*:focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+}
+
+/* ── Scrollbar styling ── */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--color-text-disabled);
+    border-radius: var(--radius-sm);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--color-text-low);
+}
+
+/* ── Kiosk mode: full-screen, no chrome ── */
+.kiosk-mode {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+}
+
+/* ── Shake animation for kiosk error ── */
+@keyframes shake {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    10%,
+    30%,
+    50%,
+    70%,
+    90% {
+        transform: translateX(-4px);
+    }
+
+    20%,
+    40%,
+    60%,
+    80% {
+        transform: translateX(4px);
+    }
+}
+
+.animate-shake {
+    animation: shake 0.5s ease-in-out;
+}
+
+/* ── Skeleton loader animation ── */
+@keyframes shimmer {
+    0% {
+        background-position: -200% 0;
+    }
+
+    100% {
+        background-position: 200% 0;
+    }
+}
