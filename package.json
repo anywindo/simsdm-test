@@ -1,5 +1,6 @@
 {
     "name": "simsdm-static",
+    "homepage": "https://anywindo.github.io/simsdm-test/",
     "private": true,
     "version": "0.0.0",
     "type": "module",
